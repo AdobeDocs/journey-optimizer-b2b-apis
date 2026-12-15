@@ -1,7 +1,6 @@
 ---
 title: External Actions overview
 description: End-to-end integration flow for service definition, execution requests, processing, and callbacks.
-hideBreadcrumbs: true
 ---
 
 # External Actions overview
