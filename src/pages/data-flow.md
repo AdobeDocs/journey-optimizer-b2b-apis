@@ -53,9 +53,11 @@ The service provider must expose a service definition endpoint that declares:
 
 **Conditional Requirements** (enforced at ServiceDefinition level):
 
-- If `supportedEntityType: lead` → requires `fields` in both invocation and callback payload defs
-- If `supportedEntityType: account` → requires `accountFields` in both invocation and callback payload defs
-- If `supportedEntityType: accountPerson` → requires `accountPersonRelationships` in the invocation payload; optionally supports `fields` and/or `accountFields` in the callback payload for attribute updates
+- If `supportedEntityType: lead` → requires `fields` in `invocationPayloadDef`
+- If `supportedEntityType: account` → requires `accountFields` in `invocationPayloadDef`
+- If `supportedEntityType: accountPerson` → requires at least one of `fields` or `accountFields` in `invocationPayloadDef`
+
+In `callbackPayloadDef`, both `fields` and `accountFields` are optional. For `accountPerson` execution requests, Adobe supplies relationships in `objectContext.accountPersonRelationships`; this is not a service definition property.
 
 See the [Service Definition Guide](service-definition.md) for details.
 
@@ -114,7 +116,7 @@ The service provider declares fields in the service definition:
 callbackPayloadDef:
   fields:
     - serviceAttribute: "email"
-      dataType: "email"
+      dataType: "string"
       required: false
       description: "Person email address"
 ```
@@ -173,7 +175,9 @@ See [Error Handling Documentation](error-handling.md) for details on:
 - Standard error codes
 - Error handling best practices
 
-## Complete End-to-End Example
+## End-to-End Flow Example
+
+The service definition below is a fragment that highlights field mappings and accessors. Include the remaining required properties described in the [Service definition guide](service-definition.md).
 
 ### Service Definition
 
@@ -183,7 +187,7 @@ enableSplitPaths: true
 invocationPayloadDef:
   fields:
     - serviceAttribute: email
-      dataType: email
+      dataType: string
     - serviceAttribute: company
       dataType: string
   accessorsMetadata:
@@ -192,7 +196,7 @@ invocationPayloadDef:
 callbackPayloadDef:
   fields:
     - serviceAttribute: email
-      dataType: email
+      dataType: string
     - serviceAttribute: enrichedData
       dataType: string
 ```
@@ -203,17 +207,20 @@ callbackPayloadDef:
 {
   "token": "abc123",
   "callbackUrl": "https://adobe.com/callback",
-  "objectData": {
-    "objectType": "lead",
-    "objectContext": {
-      "leadId": "12345",
-      "leadData": {
-        "email": "john.doe@example.com",
-        "company": "Acme Corp"
+  "objectData": [
+    {
+      "objectType": "lead",
+      "objectContext": {
+        "leadId": "12345",
+        "leadData": {
+          "email": "john.doe@example.com",
+          "company": "Acme Corp"
+        }
       }
     }
-  },
+  ],
   "actionConfig": {
+    "timeout": 60,
     "pathConfig": [
       {
         "pathId": "highValue",
@@ -226,7 +233,8 @@ callbackPayloadDef:
         ]
       }
     ]
-  }
+  },
+  "enableSplitPaths": true
 }
 ```
 
@@ -234,7 +242,6 @@ callbackPayloadDef:
 
 ```json
 {
-  "token": "abc123",
   "objectData": [
     {
       "activityData": {

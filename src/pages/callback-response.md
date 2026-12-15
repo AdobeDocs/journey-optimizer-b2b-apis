@@ -27,28 +27,22 @@ To generate the `accessToken` for the `Authorization` header, set up [OAuth Serv
 {
   "objectData": [
     {
-      "activityData": {...},
-      "leadData": {...}  // OR accountData, OR accountPersonData
+      "activityData": {
+        "success": true
+      },
+      "leadData": {
+        "id": 12345
+      }
     }
   ]
 }
 ```
 
+For account or account-person results, use the entity structures described below instead of `leadData`.
+
 ### activityData
 
-Every callback must include an `activityData` block that indicates success or failure:
-
-```json
-{
-  "activityData": {
-    "success": true,
-    "errorCode": null,
-    "reason": null
-  }
-}
-```
-
-A success response looks like:
+Each entity result must include an `activityData` block that indicates success or failure. For success, omit `errorCode` and `reason`:
 
 ```json
 {
@@ -58,7 +52,7 @@ A success response looks like:
 }
 ```
 
-and an error response contains the `errorCode` and `reason`:
+For failure, include `errorCode` and `reason`:
 
 ```json
 {
@@ -167,8 +161,8 @@ Structure mirrors the execution request for consistency.
       "activityData": {
         "success": true,
         "analysisModel": "enterprise-b2b-v2.5",
-        "leadsAnalyzed": 3,
-        "rolesIdentified": 3
+        "leadsAnalyzed": 2,
+        "rolesIdentified": 2
       },
       "accountData": {
         "id": 54321,

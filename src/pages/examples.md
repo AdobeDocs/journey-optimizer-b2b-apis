@@ -295,7 +295,7 @@ Service definition for buying group role identification with complete i18n:
 }
 ```
 
-Key difference for `accountPerson`: Requires both `accountFields` AND `fields` since it operates on leads within account context.
+For `accountPerson`, `invocationPayloadDef` requires at least one of `fields` or `accountFields`. Include both when your service needs person and account attributes, as in this example. In `callbackPayloadDef`, both are optional.
 
 ## Execution Request Examples
 
@@ -564,21 +564,26 @@ Request for buying group analysis (leads within account context):
 
 ### Submit Execution Request
 
+To test your service, save the [Lead entity request](#lead-entity-request) example as `lead-request.json`. Replace `YOUR_SERVICE_URL` and `YOUR_TOKEN` with your service URL and OAuth access token. If your service uses a different authentication scheme, adjust the authentication header.
+
 ```bash
-# Test your service's execution endpoint
-curl -X POST https://your-service.com/submitAsyncAction \
+curl -X POST "YOUR_SERVICE_URL/submitAsyncAction" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
-  -d @examples/execution-requests/lead-request.json
+  -d @lead-request.json
 ```
 
 ### Send Callback Response
 
+To return results to Adobe, save the [Success response](#success-response) example as `lead-success.json`. Use the callback URL and token from the execution request. Replace the remaining header placeholders with your Adobe credentials and request ID, as described in [Callback response](callback-response.md#required-headers). The entity IDs must match the execution request.
+
 ```bash
-# Test callback to Adobe (in development, use a test endpoint)
-curl -X POST https://adobe-test.com/callback/YOUR_CORRELATION_ID \
+curl -X POST "CALLBACK_URL_FROM_EXECUTION_REQUEST" \
   -H "Content-Type: application/json" \
+  -H "X-Callback-Token: TOKEN_FROM_EXECUTION_REQUEST" \
   -H "X-Api-Key: YOUR_API_KEY" \
-  -H "X-Request-Id: YOUR_CORRELATION_ID" \
-  -d @examples/callback-responses/lead-success.json
+  -H "X-Request-Id: YOUR_REQUEST_ID" \
+  -H "Authorization: Bearer YOUR_ADOBE_ACCESS_TOKEN" \
+  -H "x-gw-ims-org-id: YOUR_IMS_ORG_ID" \
+  -d @lead-success.json
 ```

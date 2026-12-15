@@ -19,7 +19,7 @@ The collection includes requests for:
 
 ## Setup
 
-1. Download [external-actions-postman.json](../../static/external-actions-postman.json) .
+1. Download [external-actions-postman.json](https://raw.githubusercontent.com/AdobeDocs/journey-optimizer-b2b-apis/main/static/external-actions-postman.json).
 1. Open Postman Desktop or Web.
 1. Click Import and select `external-actions-postman.json` from your download location.
 1. Click Import.
@@ -31,12 +31,18 @@ Create a new environment in Postman with these variables:
 | Variable | Description | Example |
 | --- | --- | --- |
 | `serviceUrl` | Your service base URL | `https://your-service.com` |
-| `adobeCallbackUrl` | Adobe callback endpoint | `https://adobe.com/external-actions/callback` |
-| `apiKey` | API key for authentication | `your-api-key` |
-| `callbackToken` | Callback token from execution request | `test-token-123` |
+| `adobeCallbackUrl` | Exact `callbackUrl` supplied in the execution request | Copy from the execution request |
+| `apiKey` | API key for your service | `your-service-api-key` |
+| `adobeApiKey` | Adobe Developer Console client ID for callbacks | `your-adobe-client-id` |
+| `callbackToken` | Exact `token` supplied in the execution request | Copy from the execution request |
+| `callbackAccessToken` | Adobe OAuth Server-to-Server access token for callbacks | `your-adobe-access-token` |
+| `imsOrgId` | Adobe IMS organization ID for callbacks | `your-org@AdobeOrg` |
+| `requestId` | Request ID for callback tracking | `your-request-id` |
 | `bearerToken` | OAuth bearer token (if using OAuth) | `your-bearer-token` |
 
-or create a Postman environment file:
+The collection uses API key authentication for your service by default. Keep your service credentials separate from the Adobe credentials used for callbacks.
+
+Alternatively, create a Postman environment file. This example configures your service and leaves the callback URL and token empty until Adobe supplies them. Add the remaining callback variables before sending a callback:
 
 ```json
 {
@@ -49,7 +55,7 @@ or create a Postman environment file:
     },
     {
       "key": "adobeCallbackUrl",
-      "value": "https://adobe-dev.com/callback",
+      "value": "",
       "enabled": true
     },
     {
@@ -85,46 +91,41 @@ Verify your service declares capabilities correctly.
    - `supportedEntityType`
    - `invocationPayloadDef`
    - `callbackPayloadDef`
-   - `enableSplitPaths` (if applicable)
+   - `enableSplitPaths`
 
 ### Test Execution Request
 
 Verify your service accepts and processes execution requests.
 
 1. Select an execution request:
-   - Execute - Lead Entity
-   - Execute - Account Entity
-   - Execute - AccountPerson Entity
+   - Submit Lead Entity
+   - Submit Account Entity
+   - Submit AccountPerson Entity
 1. Customize the request body as needed.
 1. Click Send.
 1. Verify the response:
-   - HTTP 201 Created
+   - HTTP 200 OK
    - Response contains `requestId`
 
 ### Test Callback Response
 
 Verify Adobe accepts your callback responses.
 
-1. After your service processes a request, select Callback - Success or Callback - Error.
-1. Update `callbackToken` to match the token from your execution request.
+1. After your service processes a request, select a request from the Callback Responses folder.
+1. Set `adobeCallbackUrl` and `callbackToken` to the exact `callbackUrl` and `token` from your execution request.
+1. Configure all [required callback headers](callback-response.md#required-headers) with your Adobe credentials and request ID.
 1. Click Send.
 1. Verify HTTP 200 OK.
 
 ## Advanced Features
 
-### Dynamic Callback Tokens
+### Callback Tokens
 
-Add a pre-request script to generate unique callback tokens for testing:
-
-```javascript
-// Pre-request Script
-pm.environment.set("callbackToken", pm.variables.replaceIn('{{$randomUUID}}'));
-console.log("Generated callbackToken:", pm.environment.get("callbackToken"));
-```
+Adobe supplies an encrypted correlation token in each execution request. Copy this value into `callbackToken` without modifying it. Do not generate a random token or log the token. Use synthetic tokens only when testing against your own mock callback endpoint.
 
 ### Response Validation Tests
 
-Add test scripts to validate responses automatically:
+To validate the response to a Submit Entity request, add these tests to that request's test script:
 
 ```javascript
 // Tests Tab
@@ -173,16 +174,16 @@ Set in Authorization:
 ### Scenario 1: Lead Enrichment
 
 1. Get Service Definition - Verify lead entity support.
-1. Execute - Lead Entity - Send lead data.
-1. Callback - Success - Return enriched data with accessor values.
+1. Submit Lead Entity - Send lead data.
+1. Send Success Callback - Lead - Return enriched data with accessor values.
 
 ### Scenario 2: Error Handling
 
-1. Execute - Lead Entity - Send invalid data.
-1. Callback - Error - Return error details.
+1. Submit Lead Entity - Send invalid data and verify the synchronous error response.
+1. For a request accepted before processing fails, use Send Error Callback to return error details.
 
 ### Scenario 3: Split Path Decisioning
 
-1. Execute - Lead Entity - Send lead data.
-1. Callback - Success - Return accessor values for journey routing.
+1. Submit Lead Entity - Send lead data with `enableSplitPaths: true`.
+1. Send Success Callback - Lead - Return accessor values for journey routing.
 

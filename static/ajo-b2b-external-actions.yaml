@@ -93,7 +93,7 @@ paths:
             schema:
               $ref: '#/components/schemas/ExecutionRequest'
       responses:
-        '201':
+        '200':
           description: Request accepted for processing
           content:
             application/json:
@@ -116,7 +116,8 @@ paths:
       description: |
         **Note: This endpoint is implemented by Adobe, not by service providers.**
 
-        Service providers send their processing results to this Adobe-managed callback endpoint.
+        Service providers send their processing results to the exact `callbackUrl` supplied in
+        the execution request. Do not construct this URL from the service provider server URL.
 
 
         **Required Headers:**
@@ -136,6 +137,9 @@ paths:
       operationId: processCallback
       tags:
         - Callback Processing
+      security:
+        - adobeApiKey: []
+          adobeBearer: []
       parameters:
         - name: X-Callback-Token
           in: header
@@ -143,24 +147,12 @@ paths:
           schema:
             type: string
           description: Encrypted correlation token from the original execution request
-        - name: X-Api-Key
-          in: header
-          required: true
-          schema:
-            type: string
-          description: Customer API key
         - name: X-Request-Id
           in: header
           required: true
           schema:
             type: string
           description: Request correlation ID
-        - name: Authorization
-          in: header
-          required: true
-          schema:
-            type: string
-          description: Bearer token
         - name: x-gw-ims-org-id
           in: header
           required: true
@@ -228,6 +220,15 @@ paths:
 
 components:
   securitySchemes:
+    adobeApiKey:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: Adobe Developer Console client ID used for callbacks
+    adobeBearer:
+      type: http
+      scheme: bearer
+      description: Adobe OAuth Server-to-Server access token used for callbacks
     # Used to describe how AJOB2B will authenticate with your service.
     # Indicate which scheme to use in the root "security" node.
     # AJOB2B will only use the first scheme defined in the '#/security' section.
@@ -731,6 +732,8 @@ components:
 
     AccountObjectData:
       type: object
+      not:
+        required: [accountPersonRelationships]
       required:
         - accountId
         - accountData
