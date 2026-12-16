@@ -1,6 +1,7 @@
 ---
 title: Journey Optimizer B2B APIs
 description: The Journey Optimizer B2B External Actions API allows you to integrate your custom service with Adobe directly.
+hideBreadcrumbs: true
 ---
 
 <Superhero slots="heading, text" />
@@ -19,11 +20,11 @@ The External Actions API enables:
 
 Start building your External Actions API service with the following documentation:
 
-1. To define your service's OpenAPI contract, start with [Specification requirements](openapi-spec-requirements.md).
-1. To declare capabilities and payload definitions, implement the [Service definition](service-definition.md) endpoint, `GET /getServiceDefinition`.
-1. To accept data for asynchronous processing, implement the [Execution request](execution-request.md) endpoint, `POST /submitAsyncAction`.
-1. To return processing results, send a [Callback response](callback-response.md) to the supplied `callbackUrl`.
-1. To support split-path routing, define [Path condition accessors](path-condition-accessors.md).
-1. To report failures, follow the [Error handling](error-handling.md) guidance.
+- To define your service's OpenAPI contract, start with [Specification requirements](openapi-spec-requirements.md).
+- To declare capabilities and payload definitions, implement the [Service definition](service-definition.md) endpoint, `GET /getServiceDefinition`.
+- To accept data for asynchronous processing, implement the [Execution request](execution-request.md) endpoint, `POST /submitAsyncAction`.
+- To return processing results, send a [Callback response](callback-response.md) to the supplied `callbackUrl`.
+- To support split-path routing, define [Path condition accessors](path-condition-accessors.md).
+- To report failures, follow the [Error handling](error-handling.md) guidance.
 
 To test your integration, use the [Code examples](examples.md) and [Postman collection](postman.md). For endpoint schemas, see the [API reference](external-actions-api.md).
