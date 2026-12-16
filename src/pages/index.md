@@ -1,6 +1,7 @@
 ---
 title: Journey Optimizer B2B APIs
 description: The Journey Optimizer B2B External Actions API allows you to integrate your custom service with Adobe directly.
+hideBreadcrumbs: true
 ---
 
 <Superhero slots="heading, text" />
