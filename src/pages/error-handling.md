@@ -1,7 +1,6 @@
 ---
 title: Error Handling
 description: Error model, response patterns, and best practices for robust External Actions integrations.
-hideBreadcrumbs: true
 ---
 
 # Error Handling
@@ -64,7 +63,7 @@ Causes:
 
 ## 2. Callback Error Payloads
 
-After accepting the execution request (HTTP 200/201), your service processes the data asynchronously and POSTs results to the `callbackUrl`. There are two ways to report errors in the callback.
+After accepting the execution request (HTTP 200), your service processes the data asynchronously and POSTs results to the `callbackUrl`. There are two ways to report errors in the callback.
 
 ### Top-Level Callback Error
 
@@ -208,4 +207,4 @@ Response:
 * **Use stable error codes** — Error codes should be consistent identifiers, not free-form strings; Adobe uses them for alerting and routing
 * **Distinguish error levels** — Use top-level `errorCode`/`errorMessage` for system-wide failures; use per-entity `activityData` errors for partial failures
 * **Log full Adobe error responses** — The `title`, `error_code`, and `message` fields from Adobe are needed for support and debugging
-* **Respond quickly to Adobe** — Return HTTP 200/201 from `/submitAsyncAction` immediately; process asynchronously and callback later
+* **Respond quickly to Adobe** — Return HTTP 200 from `/submitAsyncAction` immediately; process asynchronously and callback later

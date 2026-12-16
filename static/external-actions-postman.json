@@ -13,7 +13,7 @@
     },
     {
       "key": "adobeCallbackUrl",
-      "value": "https://adobe.com/external-actions/callback",
+      "value": "",
       "type": "string"
     },
     {
@@ -23,7 +23,27 @@
     },
     {
       "key": "callbackToken",
-      "value": "test-callback-token-123",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adobeApiKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "callbackAccessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "imsOrgId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "requestId",
+      "value": "",
       "type": "string"
     }
   ],
@@ -39,6 +59,10 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
               }
             ],
             "url": {
@@ -65,13 +89,13 @@
                 "value": "application/json"
               },
               {
-                "key": "Authorization",
-                "value": "Bearer {{apiKey}}"
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"token\": \"{{callbackToken}}\",\n  \"callbackUrl\": \"{{adobeCallbackUrl}}\",\n  \"context\": {\n    \"subscription\": {\n      \"prefix\": \"test-instance\",\n      \"imsOrgId\": \"12345@AdobeOrg\"\n    },\n    \"admin\": {\n      \"apiKey\": \"service-api-key\"\n    }\n  },\n  \"objectData\": {\n    \"objectType\": \"lead\",\n    \"objectContext\": {\n      \"leadId\": \"12345\",\n      \"leadData\": {\n        \"email\": \"test@example.com\",\n        \"firstName\": \"Test\",\n        \"lastName\": \"User\"\n      }\n    }\n  },\n  \"enableSplitPaths\": false\n}"
+              "raw": "{\n  \"token\": \"{{callbackToken}}\",\n  \"callbackUrl\": \"{{adobeCallbackUrl}}\",\n  \"context\": {\n    \"subscription\": {\n      \"prefix\": \"test-instance\",\n      \"imsOrgId\": \"12345@AdobeOrg\"\n    },\n    \"admin\": {\n      \"apiKey\": \"service-api-key\"\n    }\n  },\n  \"objectData\": [\n    {\n      \"objectType\": \"lead\",\n      \"objectContext\": {\n        \"leadId\": \"12345\",\n        \"leadData\": {\n          \"email\": \"test@example.com\",\n          \"firstName\": \"Test\",\n          \"lastName\": \"User\"\n        }\n      }\n    }\n  ],\n  \"actionConfig\": {\n    \"timeout\": 60\n  },\n  \"enableSplitPaths\": false\n}"
             },
             "url": {
               "raw": "{{serviceUrl}}/submitAsyncAction",
@@ -92,13 +116,13 @@
                 "value": "application/json"
               },
               {
-                "key": "Authorization",
-                "value": "Bearer {{apiKey}}"
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"token\": \"{{callbackToken}}\",\n  \"callbackUrl\": \"{{adobeCallbackUrl}}\",\n  \"context\": {\n    \"subscription\": {\n      \"prefix\": \"test-instance\",\n      \"imsOrgId\": \"12345@AdobeOrg\"\n    },\n    \"admin\": {\n      \"apiKey\": \"service-api-key\"\n    }\n  },\n  \"objectData\": {\n    \"objectType\": \"account\",\n    \"objectContext\": {\n      \"accountId\": \"67890\",\n      \"accountData\": {\n        \"accountName\": \"Test Corporation\",\n        \"industry\": \"Technology\"\n      }\n    }\n  },\n  \"enableSplitPaths\": false\n}"
+              "raw": "{\n  \"token\": \"{{callbackToken}}\",\n  \"callbackUrl\": \"{{adobeCallbackUrl}}\",\n  \"context\": {\n    \"subscription\": {\n      \"prefix\": \"test-instance\",\n      \"imsOrgId\": \"12345@AdobeOrg\"\n    },\n    \"admin\": {\n      \"apiKey\": \"service-api-key\"\n    }\n  },\n  \"objectData\": [\n    {\n      \"objectType\": \"account\",\n      \"objectContext\": {\n        \"accountId\": \"67890\",\n        \"accountData\": {\n          \"accountName\": \"Test Corporation\",\n          \"industry\": \"Technology\"\n        }\n      }\n    }\n  ],\n  \"actionConfig\": {\n    \"timeout\": 60\n  },\n  \"enableSplitPaths\": false\n}"
             },
             "url": {
               "raw": "{{serviceUrl}}/submitAsyncAction",
@@ -119,13 +143,13 @@
                 "value": "application/json"
               },
               {
-                "key": "Authorization",
-                "value": "Bearer {{apiKey}}"
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"token\": \"{{callbackToken}}\",\n  \"callbackUrl\": \"{{adobeCallbackUrl}}\",\n  \"context\": {\n    \"subscription\": {\n      \"prefix\": \"test-instance\",\n      \"imsOrgId\": \"12345@AdobeOrg\"\n    },\n    \"admin\": {\n      \"apiKey\": \"service-api-key\"\n    }\n  },\n  \"objectData\": {\n    \"objectType\": \"accountPerson\",\n    \"objectContext\": {\n      \"accountId\": \"67890\",\n      \"accountData\": {\n        \"accountName\": \"Test Corporation\",\n        \"industry\": \"Technology\"\n      },\n      \"accountPersonRelationships\": [\n        {\n          \"accountPersonRelId\": 111,\n          \"accountId\": 67890,\n          \"personId\": 12345,\n          \"leadData\": {\n            \"email\": \"john@testcorp.com\",\n            \"firstName\": \"John\",\n            \"lastName\": \"Doe\"\n          }\n        },\n        {\n          \"accountPersonRelId\": 112,\n          \"accountId\": 67890,\n          \"personId\": 12346,\n          \"leadData\": {\n            \"email\": \"jane@testcorp.com\",\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Smith\"\n          }\n        }\n      ]\n    }\n  },\n  \"enableSplitPaths\": true\n}"
+              "raw": "{\n  \"token\": \"{{callbackToken}}\",\n  \"callbackUrl\": \"{{adobeCallbackUrl}}\",\n  \"context\": {\n    \"subscription\": {\n      \"prefix\": \"test-instance\",\n      \"imsOrgId\": \"12345@AdobeOrg\"\n    },\n    \"admin\": {\n      \"apiKey\": \"service-api-key\"\n    }\n  },\n  \"objectData\": [\n    {\n      \"objectType\": \"accountPerson\",\n      \"objectContext\": {\n        \"accountId\": \"67890\",\n        \"accountData\": {\n          \"accountName\": \"Test Corporation\",\n          \"industry\": \"Technology\"\n        },\n        \"accountPersonRelationships\": [\n          {\n            \"accountPersonRelId\": 111,\n            \"accountId\": 67890,\n            \"personId\": 12345,\n            \"leadData\": {\n              \"email\": \"john@testcorp.com\",\n              \"firstName\": \"John\",\n              \"lastName\": \"Doe\"\n            }\n          },\n          {\n            \"accountPersonRelId\": 112,\n            \"accountId\": 67890,\n            \"personId\": 12346,\n            \"leadData\": {\n              \"email\": \"jane@testcorp.com\",\n              \"firstName\": \"Jane\",\n              \"lastName\": \"Smith\"\n            }\n          }\n        ]\n      }\n    }\n  ],\n  \"actionConfig\": {\n    \"timeout\": 60\n  },\n  \"enableSplitPaths\": true\n}"
             },
             "url": {
               "raw": "{{serviceUrl}}/submitAsyncAction",
@@ -152,7 +176,7 @@
               },
               {
                 "key": "X-Api-Key",
-                "value": "{{apiKey}}"
+                "value": "{{adobeApiKey}}"
               },
               {
                 "key": "X-Callback-Token",
@@ -160,11 +184,15 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer service-token"
+                "value": "Bearer {{callbackAccessToken}}"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "{{requestId}}"
               },
               {
                 "key": "x-gw-ims-org-id",
-                "value": "12345@AdobeOrg"
+                "value": "{{imsOrgId}}"
               }
             ],
             "body": {
@@ -190,7 +218,7 @@
               },
               {
                 "key": "X-Api-Key",
-                "value": "{{apiKey}}"
+                "value": "{{adobeApiKey}}"
               },
               {
                 "key": "X-Callback-Token",
@@ -198,11 +226,15 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer service-token"
+                "value": "Bearer {{callbackAccessToken}}"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "{{requestId}}"
               },
               {
                 "key": "x-gw-ims-org-id",
-                "value": "12345@AdobeOrg"
+                "value": "{{imsOrgId}}"
               }
             ],
             "body": {
@@ -228,7 +260,7 @@
               },
               {
                 "key": "X-Api-Key",
-                "value": "{{apiKey}}"
+                "value": "{{adobeApiKey}}"
               },
               {
                 "key": "X-Callback-Token",
@@ -236,11 +268,15 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer service-token"
+                "value": "Bearer {{callbackAccessToken}}"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "{{requestId}}"
               },
               {
                 "key": "x-gw-ims-org-id",
-                "value": "12345@AdobeOrg"
+                "value": "{{imsOrgId}}"
               }
             ],
             "body": {
@@ -252,6 +288,34 @@
               "host": ["{{adobeCallbackUrl}}"]
             },
             "description": "Send an error callback response to Adobe"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Get Service Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{serviceUrl}}/status",
+              "host": ["{{serviceUrl}}"],
+              "path": ["status"]
+            },
+            "description": "Check service availability"
           },
           "response": []
         }

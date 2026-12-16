@@ -1,7 +1,6 @@
 ---
 title: Service Provider Spec Requirements
 description: Complete OpenAPI contract requirements for implementing an Adobe External Actions service.
-hideBreadcrumbs: true
 ---
 
 # Service Provider Spec Requirements
@@ -18,7 +17,7 @@ Your spec must use OpenAPI 3.0.x.
 Your service must implement these three endpoints:
 
 - `/getServiceDefinition`: GET: Declares what entity types are supported, what data is required, and what data is returned. See the [Service Definition Guide](service-definition.md) for complete details.
-- `/submitAsyncAction`: POST: Receives entity data from Adobe for processing. Must return `201 Accepted` immediately and process asynchronously. See [Execution Request](execution-request.md) for details.
+- `/submitAsyncAction`: POST: Receives entity data from Adobe for processing. Must return `200 OK` immediately and process asynchronously. See [Execution Request](execution-request.md) for details.
 - `/status`: GET: Simple status check that returns `200 OK` with a status indicator. Used by Adobe for service monitoring.
 
 ### Security Scheme
@@ -99,7 +98,7 @@ security:
 
 ## Example
 
-This is a minimal but complete OpenAPI specification structure:
+This OpenAPI specification skeleton shows the required endpoints and authentication. Replace the placeholder request and service definition schemas with the complete schemas from the [API reference](external-actions-api.md).
 
 ```yaml
 openapi: 3.0.0
@@ -150,7 +149,7 @@ paths:
             schema:
               $ref: '#/components/schemas/ExecutionRequest'
       responses:
-        '201':
+        '200':
           description: Request accepted for processing
           content:
             application/json:

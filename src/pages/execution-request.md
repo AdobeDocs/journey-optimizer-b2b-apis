@@ -1,7 +1,6 @@
 ---
 title: Execution Request
 description: Detailed request contract for submitAsyncAction, including headers, payload schema, and examples.
-hideBreadcrumbs: true
 ---
 
 # Execution Request
@@ -18,23 +17,30 @@ Method: `POST /submitAsyncAction`
 
 ```json
 {
-  "token": "string",
-  "callbackUrl": "string",
+  "token": "token-from-adobe",
+  "callbackUrl": "https://example.com/callback",
   "context": {
-    "subscription": {...},
-    "journey": {...},
-    "admin": {...}
+    "subscription": {},
+    "journey": {},
+    "admin": {}
   },
   "objectData": [
     {
-      "objectType": "string",
-      "objectContext": {...},
-      "flowStepContext": {...}
+      "objectType": "lead",
+      "objectContext": {
+        "leadId": "12345",
+        "leadData": {
+          "email": "john.doe@example.com"
+        }
+      },
+      "flowStepContext": {}
     }
   ],
-  "actionConfig": {...},
-  "customHeaders": {...},
-  "enableSplitPaths": boolean
+  "actionConfig": {
+    "timeout": 60
+  },
+  "customHeaders": {},
+  "enableSplitPaths": false
 }
 ```
 
@@ -47,6 +53,8 @@ Method: `POST /submitAsyncAction`
 | `objectData` | array | Array of entity data objects, each with a type discriminator |
 | `objectData[].objectType` | string | Entity type: `lead`, `account`, or `accountPerson` |
 | `objectData[].objectContext` | object | Actual entity data |
+| `actionConfig` | object | Action-specific configuration |
+| `actionConfig.timeout` | integer | Maximum processing time in minutes |
 
 ### Optional Fields
 
@@ -54,7 +62,7 @@ Method: `POST /submitAsyncAction`
 | --- | --- | --- |
 | `context` | object | Contains subscription, journey, and admin context data |
 | `objectData[].flowStepContext` | object | Flow-specific attributes defined in `invocationPayloadDef.flowAttributes` |
-| `actionConfig` | object | Action-specific configuration (timeout in minutes, split paths) |
+| `actionConfig.pathConfig` | array | Split path configuration when `enableSplitPaths: true` |
 | `customHeaders` | object | Custom headers defined in service definition |
 | `enableSplitPaths` | boolean | Enable path condition accessor collection (default: false) |
 
@@ -98,7 +106,7 @@ Method: `POST /submitAsyncAction`
 | --- | --- |
 | `id` | Journey identifier |
 | `name` | Journey name |
-| `status` | Journey status (Draft, Live, Completed) |
+| `status` | Journey status (`Draft`, `Live`, `Finished`, or `Aborted`) |
 | `startDate` | Journey start date |
 | `endDate` | Journey end date |
 
@@ -403,10 +411,9 @@ If your service cannot accept the request:
 
 ```json
 {
-  "error": {
-    "code": "INVALID_REQUEST",
-    "message": "Missing required field: email"
-  }
+  "status": "error",
+  "code": "INVALID_REQUEST",
+  "message": "Missing required field: email"
 }
 ```
 

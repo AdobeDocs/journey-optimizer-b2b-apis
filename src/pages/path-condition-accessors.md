@@ -1,7 +1,6 @@
 ---
 title: Path Condition Accessors
 description: Configure path condition accessors so external services can influence journey routing decisions.
-hideBreadcrumbs: true
 ---
 
 # Path Condition Accessors
@@ -81,8 +80,8 @@ Accessor values are embedded directly in the entity data:
 ```json
 {
   "accessorValues": {
-    "accessorName1": value1,
-    "accessorName2": value2
+    "enrichmentScore": 92,
+    "treatmentId": "premium"
   }
 }
 ```
@@ -261,8 +260,10 @@ invocationPayloadDef:
       "accountPersonRelId": 111,
       "accountId": 67890,
       "personId": 12345,
-      "email": "john.doe@example.com",
-      "title": "VP Sales",
+      "leadData": {
+        "email": "john.doe@example.com",
+        "title": "VP Sales"
+      },
       "accessorValues": {
         "engagementScore": 92,
         "persona": "decision_maker",
@@ -273,8 +274,10 @@ invocationPayloadDef:
       "accountPersonRelId": 112,
       "accountId": 67890,
       "personId": 12346,
-      "email": "jane.doe@example.com",
-      "title": "Manager",
+      "leadData": {
+        "email": "jane.doe@example.com",
+        "title": "Manager"
+      },
       "accessorValues": {
         "engagementScore": 65,
         "persona": "influencer",
@@ -292,7 +295,7 @@ invocationPayloadDef:
 Routing Result:
 
 - John (decision_maker, critical priority) → VIP Path
-- Jane (influencer, medium priority) → Nurture Path
+- Jane (influencer, engagement score 65) → High Engagement Path
 
 ## Path Configuration in Execution Request
 
@@ -301,6 +304,7 @@ Adobe sends path configuration in the execution request:
 ```json
 {
   "actionConfig": {
+    "timeout": 60,
     "pathConfig": [
       {
         "pathId": "highValue",
@@ -409,6 +413,8 @@ accessorsMetadata:
   "accountPersonData": [
     {
       "accountPersonRelId": 111,
+      "accountId": 67890,
+      "personId": 12345,
       "accessorValues": {
         "buyingGroupRole": "decision_maker",
         "engagementLevel": "high"

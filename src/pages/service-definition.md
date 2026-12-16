@@ -1,7 +1,6 @@
 ---
 title: Service Definition Guide
 description: Define service capabilities, required fields, and outputs for the getServiceDefinition endpoint.
-hideBreadcrumbs: true
 ---
 
 # Service Definition Guide
@@ -128,12 +127,12 @@ invocationPayloadDef:
           description: "Campaign identifier"
       dataType: string
       required: false
-  fields:  # Required for 'lead' and 'accountPerson'
+  fields:  # Required for 'lead'; at least one of fields/accountFields for 'accountPerson'
     - serviceAttribute: email
       dataType: string
       required: true
       description: Person email address
-  accountFields:  # Required for 'account' and 'accountPerson'
+  accountFields:  # Required for 'account'; at least one of fields/accountFields for 'accountPerson'
     - serviceAttribute: accountName
       dataType: string
       required: true
