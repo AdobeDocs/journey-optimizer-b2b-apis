@@ -1,7 +1,7 @@
 {
-  "total": 12,
+  "total": 17,
   "offset": 0,
-  "limit": 12,
+  "limit": 17,
   "data": [
     {
       "page": "/",
@@ -9,7 +9,7 @@
         "https://avatars.githubusercontent.com/u/45772453?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "12/16/2026"
+      "lastUpdated": "12/17/2026"
     },
     {
       "page": "/callback-response",
@@ -24,7 +24,42 @@
         "https://avatars.githubusercontent.com/u/45772453?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "12/16/2026"
+      "lastUpdated": "12/17/2026"
+    },
+    {
+      "page": "/content-assets-api",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/45772453?v=4"
+      ],
+      "lastUpdated": "12/17/2026"
+    },
+    {
+      "page": "/content-assets-email-templates",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/45772453?v=4"
+      ],
+      "lastUpdated": "12/17/2026"
+    },
+    {
+      "page": "/content-assets-emails",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/45772453?v=4"
+      ],
+      "lastUpdated": "12/17/2026"
+    },
+    {
+      "page": "/content-assets-fragments",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/45772453?v=4"
+      ],
+      "lastUpdated": "12/17/2026"
+    },
+    {
+      "page": "/content-assets-overview",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/45772453?v=4"
+      ],
+      "lastUpdated": "12/17/2026"
     },
     {
       "page": "/data-flow",
