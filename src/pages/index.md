@@ -1,6 +1,6 @@
 ---
 title: Journey Optimizer B2B APIs
-description: The Journey Optimizer B2B External Actions API allows you to integrate your custom service with Adobe directly.
+description: Programmatically manage B2B content assets and integrate custom external journey actions with Adobe Journey Optimizer B2B Edition.
 hideBreadcrumbs: true
 ---
 
@@ -8,7 +8,12 @@ hideBreadcrumbs: true
 
 # Journey Optimizer B2B APIs
 
-The [External Actions API](data-flow.md) enables external services to integrate with Adobe Journey Optimizer B2B Edition through custom journey actions.
+The Journey Optimizer B2B APIs include:
+
+- **[Content Assets API](content-assets-overview.md)** - Programmatically create, update, retrieve, clone, delete, and manage Emails, Email Templates, and Fragments using Adobe IMS and Experience Platform role-based permissions. See the [Content Assets API Reference](content-assets-api.md).
+- **[External Actions API](data-flow.md)** - Enables external services to integrate with Journey Optimizer B2B Edition through custom journey actions.
+
+## External Actions API
 
 The External Actions API enables:
 
